@@ -83,16 +83,18 @@ class MockTranslationService implements TranslationService {
     );
   }
 
-  /// 문장의 뜻을 아주 단순하게 고른다 (mock 전용)
+  /// 문장의 뜻을 고른다 (mock 전용). 주제어와 의도어가 함께 있어야 준비된 답을 쓴다.
+  /// 실기기 확인에서 "请你发一下通知谢谢"처럼 '谢'만 겹치는 문장에
+  /// 엉뚱한 감사 답이 나와서, 한 단어만 겹치면 예문 안내(PresetNotFound)로 보낸다.
   static String? _topicOf(String input) {
     final s = input.toLowerCase();
-    if (s.contains('회의') || s.contains('会') || s.contains('meeting')) {
+    bool any(List<String> words) => words.any((w) => s.contains(w));
+    if (any(['회의', '会', 'meeting']) &&
+        any(['못', '불참', '不了', '去不', '不能', "can't", 'can’t', 'cannot', "won't", 'won’t', 'unable', 'miss'])) {
       return 'meeting';
     }
-    if (s.contains('고마') ||
-        s.contains('감사') ||
-        s.contains('谢') ||
-        s.contains('thank')) {
+    if (any(['고마', '감사', '谢', 'thank']) &&
+        any(['도와', '도움', '덕분', '帮', 'help'])) {
       return 'thanks';
     }
     return null;

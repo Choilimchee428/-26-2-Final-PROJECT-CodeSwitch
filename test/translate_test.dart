@@ -43,6 +43,13 @@ void main() {
     );
   });
 
+  test('한 단어만 겹치는 다른 문장에는 엉뚱한 답 대신 예문을 안내한다 (실기기에서 찾음)', () async {
+    expect(
+      instantAi.translate('请你发一下通知谢谢', sampleCombos[0]),
+      throwsA(isA<PresetNotFound>()),
+    );
+  });
+
   testWidgets('변환 → 결과 카드 → 기록에 저장하면 POST /history가 불린다', (tester) async {
     final repo = FakeRepository(seed: sampleCombos);
     await tester.pumpWidget(AppRoot(repository: repo, translator: instantAi));
