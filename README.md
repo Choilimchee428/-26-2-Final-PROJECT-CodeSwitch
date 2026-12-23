@@ -1,6 +1,7 @@
 # CodeSwitch — 장면 × 관계를 기억하는 AI 말투 번역기
 
 > GAI3008-01 응용모바일프로그래밍 기말 프로젝트 · Flutter · Provider · json-server
+> 발표 영상(6분): https://youtu.be/mDUUXdI--0Y · 태그 `v2.0` · 과정 기록: 이 저장소 커밋 + [docs/progress.md](docs/progress.md) + 중간고사 저장소 https://github.com/Choilimchee428/Klook-ClearTrip-v2-
 > [GAI3008 기말 시작 템플릿](https://github.com/hongsw/gai3008-final-starter)에서 출발했습니다. 템플릿의 단계별 가이드는 [docs/guide/](docs/guide/README.md)에 그대로 있습니다.
 
 목차: [1 앱 소개](#1-앱-소개) · [2 문제와 목적](#2-문제와-목적) · [3 사용 기술](#3-사용-기술) · [4 설계와 구현](#4-설계와-구현) · [5 검증과 고찰](#5-검증과-고찰) · [6 실행 방법](#6-실행-방법) · [7 참고 자료와 AI 사용 기록](#7-참고-자료와-ai-사용-기록)
@@ -11,11 +12,11 @@
 
 **CodeSwitch**는 "누구에게, 어떤 자리에서" 말하는지를 **조합 카드**로 저장해 두고, 보내기 직전의 문장을 그 카드의 말투로 바꿔 주는 앱입니다. 조합 카드는 장면(FSU 단톡방, 수업 메일, 클라이언트 Slack) × 관계(후배, 교수님, 클라이언트) × 결과 언어(한 · 영 · 중) × 말투(아주 편하게 ~ 아주 격식)입니다. 한 문장을 넣으면 고정한 세 카드의 말투로 한꺼번에 바꿔 나란히 보여 주고, 결과마다 "왜 이렇게 말하나"를 문화 메모로 알려 줍니다. 이름은 여러 언어를 쓰는 사람이 상황에 따라 언어와 말투를 바꾸는 현상(code-switching)에서 왔습니다.
 
-✍️ 스크린샷 3장: `docs/screenshots/`에 목록 · 변환 결과 · 한 문장 비교를 찍어 넣고 아래 경로를 바꾼다.
-
 | 목록 | 변환 | 한 문장 비교 |
 |---|---|---|
-| `docs/screenshots/cs_01_list.png` | `docs/screenshots/cs_02_translate.png` | `docs/screenshots/cs_03_compare.png` |
+| <img src="docs/screenshots/cs_01_list.png" width="240"> | <img src="docs/screenshots/cs_02_translate.png" width="240"> | <img src="docs/screenshots/cs_03_compare.png" width="240"> |
+
+가상 스토어 페이지: [docs/store.md](docs/store.md) · <img src="docs/screenshots/store_page.png" width="720">
 
 ## 2. 문제와 목적
 
@@ -125,21 +126,24 @@ flowchart TB
 
 ### 자동 테스트
 
-`flutter analyze && flutter test && flutter build web` ✍️ 결과 적기 (예: analyze 0 issue · test 모두 통과 · build web 성공)
+`flutter analyze && flutter test && flutter build web` → analyze 0 issue · test 20개 모두 통과 · build web 성공. 처음 돌렸을 때 기록 저장 테스트 1개가 실패했다(버튼이 테스트 화면 800×600 밖). 스크롤 뒤 화면 갱신을 기다리게 고쳐 통과시켰다.
 
 ### 실기기
 
-✍️ 기기 이름 · OS, 설치 사진(`docs/screenshots/device.jpg`), 30초 데모 영상 링크. 실기기가 안 되면 이유와 에뮬레이터 영상.
+- 기기: iPhone (iOS, Safari에서 홈 화면에 추가한 웹 앱)
+- 방식: Mac에 Xcode가 없어 iOS 네이티브 설치 대신, Flutter 웹 릴리스 빌드를 같은 Wi-Fi로 iPhone Safari에서 열고 **홈 화면에 추가**해 앱처럼 실행했다. json-server는 Mac에서 `--host 0.0.0.0`으로 띄우고 `--dart-define=API_BASE=http://<Mac IP>:3000`으로 연결했다.
+- 실기기에서 찾은 문제: "请你发一下通知谢谢"처럼 '谢' 한 글자만 겹치는 문장에 mock이 엉뚱한 감사 답을 냈다 → 주제어와 의도어가 함께 있을 때만 준비된 답을 쓰고, 아니면 예문을 안내하도록 고쳤다 (테스트 추가).
+- 설치 사진: <img src="docs/screenshots/device.jpg" width="240">
+- 30초 실기기 데모: 06_실기기_데모_영상.mp4 (iPhone 화면 녹화 2분 30초, 발표 영상 CH 08에 2배속으로 포함) (https://youtu.be/mDUUXdI--0Y)
 
 ### 사용자 리뷰 (실명 · 학번 · 연락처 금지)
 
-✍️ 2~3명에게 보여 주고 적는다.
+2명 중 2명이 CodeSwitch 쪽을 골랐다. 자세한 기록: [docs/reviews.md](docs/reviews.md)
 
 | 사용자 | 한 줄 리뷰 | 처리 (반영 · 보류 · 안 함) | 이유 |
 |---|---|---|---|
-| 사용자 A | | | |
-| 사용자 B | | | |
-| 사용자 C | | | |
+| 사용자 A (문화미디어 전공 학우) | 기능이 많은데도 화면이 깔끔하고, 설명이 있어 배우는 느낌도 있어 좋다 | 보류 | 제안: 화면 색을 더 다채롭게. 마감 전에는 기능 안정을 먼저 하고, 다음 버전에서 앱 아이콘 · 스토어 이미지의 색을 화면 테마로 옮길 계획 |
+| 사용자 B (직장 동료) | 여러 단톡방에 보내던 메시지를 한 번에 해결해 줘서 업무 효율이 올랐다 | 반영 | 제안: 아래 설명을 내가 입력한 언어로도. → 중국어 · 영어로 입력하면 설명 한 줄을 그 언어로 더 보여 주게 고침 (테스트 추가) |
 
 ### 알리기 — 가상 스토어 페이지
 
@@ -199,13 +203,13 @@ flutter analyze && flutter test && flutter build web
 - provider https://pub.dev/packages/provider · http https://pub.dev/packages/http
 - json-server 0.17.4 https://github.com/typicode/json-server/tree/v0.17.4 (`_sort` · `_order`)
 - GAI3008 기말 시작 템플릿 https://github.com/hongsw/gai3008-final-starter — 3층 구조, 4상태 위젯, motionRoute, 다크패턴 비교 카드 틀
-- 기말 가이드 v2.3 https://gai3008-final-a6099841.miri.dev
+- 기말 가이드 https://hongsw.github.io/gai3008-final-starter/guide/
 
 **AI 사용 기록** (커밋마다 마지막 줄 `AI: 도구 / 받아들임 / 고침 / 버림`)
 
 | 도구 | 받아들임 | 고침 | 버림 |
 |---|---|---|---|
-| Claude | 경쟁 번역기 조사와 차이점 표, 템플릿을 Combo 도메인으로 바꾼 코드 · 테스트 초안, mock 예문(한 · 영 · 중) | ✍️ 직접 고친 것 (예: 예문 말투, 화면 문구) | 커뮤니티 신조어 자동 수집 아이디어(약관 · 개인정보), 일본어 · 프랑스어 데모 |
+| Claude | 경쟁 번역기 조사와 차이점 표, 템플릿을 Combo 도메인으로 바꾼 코드 · 테스트 초안, mock 예문(한 · 영 · 중) | 테스트 실패 1개(화면 밖 버튼) 수정 · 실기기에서 찾은 mock 오답 수정 · 사용자 B 리뷰 반영(입력 언어 설명 한 줄) | 커뮤니티 신조어 자동 수집 아이디어(약관 · 개인정보), 일본어 · 프랑스어 데모 |
 
 AI 답과 공식 문서가 다르면 공식 문서를 따랐습니다. 앱 안의 AI 문장에는 모두 "AI 생성" 표시를 붙였습니다.
 
