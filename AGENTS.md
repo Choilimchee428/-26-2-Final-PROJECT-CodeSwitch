@@ -30,14 +30,15 @@
 - 실수했으면 **새 커밋으로 되돌린다** (`git revert` 또는 고친 커밋 추가).
 
 ## 4. 코드 규칙
-- 서버는 **json-server만** 쓴다. Firebase 등 다른 백엔드를 넣지 않는다.
+- 데이터 서버는 **json-server**(`server/`, `/combos` · `/history`)를 쓴다. Firebase는 넣지 않는다.
+- AI 변환은 `TranslationService`(lib/data/translation_service.dart) 뒤에 둔다. 기본은 mock, 실제 AI는 `AI_ENDPOINT` 프록시로만 부르고 API 키는 프록시 서버 환경변수에만 둔다.
 - 상태는 `Provider` + `ChangeNotifier`(lib/viewmodels/). 화면은 상태를 읽기만, 바꾸기는 ViewModel 메서드로.
 - 서버 호출은 Repository(lib/data/)에만 둔다. 화면에서 `http`를 직접 부르지 않는다.
 - 서버 주소는 `lib/config.dart` 한 곳에서만 정한다.
 - 로딩 · 오류 · 빈 · 데이터 4상태를 화면에 보이게 유지한다.
 - 움직임을 넣으면 `MediaQuery.disableAnimations`(Reduce Motion)를 존중하고, "왜 움직이나"를 주석 한 줄로 남긴다.
 - 핵심 위치에 짧은 한국어 주석을 단다.
-- 새 기능에는 가능하면 테스트를 추가한다(test/fakes.dart의 가짜 Repository 사용).
+- 새 기능에는 가능하면 테스트를 추가한다(test/fakes.dart의 가짜 Repository · `instantAi` 사용).
 
 ## 5. 보안 · 개인정보
 - API 키 · 비밀번호 · 실명 · 학번 · 연락처를 코드, `server/db.json`, 커밋 메시지에 넣지 않는다.
