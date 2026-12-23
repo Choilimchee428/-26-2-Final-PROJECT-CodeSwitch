@@ -1,5 +1,5 @@
 name: final_starter
-description: "GAI3008 기말 시작 템플릿 (3페이지 데모)"
+description: "CodeSwitch — 장면 × 관계를 기억하는 AI 말투 번역기 (GAI3008 기말)"
 publish_to: 'none' # pub.dev에 올리지 않는 앱
 
 version: 1.0.0+1

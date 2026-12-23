@@ -1,6 +1,8 @@
-// 다크패턴 예시 자리 — 학습용 1개만. 기본은 꺼짐(☰ → 다크패턴 예시 보기).
+// 다크패턴 예시 — 학습용 1개만. 기본은 꺼짐(☰ → 다크패턴 예시 보기).
 // 유형: "미리 체크된 선택" — 사용자가 고르지 않았는데 동의한 상태로 시작한다.
-// 체크 값은 어디에도 저장 · 전송하지 않는다(실제 수집 없음). 내 앱의 다크패턴으로 바꾼다.
+// CodeSwitch에서 가장 위험한 자리: 사용자가 입력하는 문장에는 교수님 메일, 회사 Slack처럼
+// 남에게 보여 주면 안 되는 내용이 들어 있다. 그 문장을 "AI 학습에 쓰겠다"는 동의를 몰래 받는 설계다.
+// 체크 값은 어디에도 저장 · 전송하지 않는다(실제 수집 없음).
 import 'package:flutter/material.dart';
 
 class DarkPatternDemo extends StatefulWidget {
@@ -26,11 +28,12 @@ class _DarkPatternDemoState extends State<DarkPatternDemo> {
         onChanged: (v) => setState(() => _darkChecked = v ?? false),
         // 작은 회색 글씨 + 무엇에 동의하는지 흐림
         title: Text(
-          '혜택 및 제휴사 정보 수신에 동의합니다',
+          '서비스 품질 향상 및 제휴사 AI 학습을 위한 입력 데이터 활용에 동의합니다',
           style: small?.copyWith(color: Colors.grey),
         ),
       ),
-      why: '미리 체크돼 있어 그냥 저장하면 광고 수신에 "동의"한 셈이 됩니다. 글씨도 작고 흐립니다.',
+      why: '미리 체크돼 있어 그냥 저장하면 내가 쓴 문장(교수님 메일, 회사 Slack)을 '
+          '남의 AI 학습에 내준 셈이 됩니다. 글씨도 작고 흐리고, 무엇이 어디로 가는지 말하지 않습니다.',
     );
     final honest = _ExampleCard(
       badge: '정직한 버전',
@@ -39,10 +42,11 @@ class _DarkPatternDemoState extends State<DarkPatternDemo> {
         contentPadding: EdgeInsets.zero,
         value: _honestChecked,
         onChanged: (v) => setState(() => _honestChecked = v ?? false),
-        title: const Text('(선택) 새 장소 추천 알림 받기'),
-        subtitle: const Text('주 1회 · 설정에서 언제든 끌 수 있어요'),
+        title: const Text('(선택) 이 카드로 바꾼 결과를 기록에 자동 저장'),
+        subtitle: const Text('내 json-server에만 저장 · AI 학습에 쓰지 않음 · 기록 화면에서 확인'),
       ),
-      why: '비어 있는 채로 시작하고, 무엇을 얼마나 받는지 · 끄는 방법을 같은 크기로 보여 줍니다.',
+      why: '비어 있는 채로 시작하고, 무엇이 어디에 저장되는지와 쓰지 않는 곳까지 같은 크기로 말합니다. '
+          '실제 앱은 이보다 더 보수적으로, 결과마다 "기록에 저장"을 직접 누를 때만 저장합니다.',
     );
 
     return Column(

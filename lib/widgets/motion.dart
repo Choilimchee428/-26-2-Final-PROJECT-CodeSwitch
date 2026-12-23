@@ -23,11 +23,13 @@ Route<T> motionRoute<T>(BuildContext context, Widget page) {
   );
 }
 
-/// 카테고리 → 아이콘 (목록·상세의 Hero 아이콘)
-IconData categoryIcon(String category) => switch (category) {
-  '카페' => Icons.local_cafe,
-  '식당' => Icons.restaurant,
-  '공부' => Icons.menu_book,
-  '산책' => Icons.park,
-  _ => Icons.place,
+/// 관계 → 아이콘 (목록 · 변환 화면의 Hero 아이콘)
+IconData relationIcon(String relation) => switch (relation) {
+  '친구' => Icons.sentiment_satisfied_alt,
+  '후배' => Icons.waving_hand,
+  '동기' => Icons.groups,
+  '선배' => Icons.emoji_people,
+  '교수님' => Icons.school,
+  '클라이언트' => Icons.business_center,
+  _ => Icons.person,
 };

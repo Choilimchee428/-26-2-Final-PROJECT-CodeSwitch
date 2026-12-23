@@ -23,7 +23,7 @@ String get apiBase {
 
 /// 서버 없이 도는 데모 모드. GitHub Pages 데모 사이트가 이 값을 켜고 빌드한다.
 /// 예) flutter build web --dart-define=DEMO=true
-/// 켜면 json-server 대신 메모리 목록(MemoryPlaceRepository)을 쓴다. 새로고침하면 처음으로 돌아간다.
+/// 켜면 json-server 대신 메모리 목록(MemoryRepository)을 쓴다. 새로고침하면 처음으로 돌아간다.
 /// 수업 기본 실행(json-server)에서는 켜지 않는다.
 const demoMode = bool.fromEnvironment('DEMO');
 
@@ -32,5 +32,10 @@ const demoMode = bool.fromEnvironment('DEMO');
 /// 앱 안의 메뉴(☰ → 데모 상태)에서도 바꿀 수 있다.
 const demoStateFromDefine = String.fromEnvironment('DEMO_STATE');
 
-/// AI 기능 자리(mock)의 가짜 로딩 시간. 가이드: 미리 준비한 답을 5초 로딩 뒤 보여 줘도 된다.
-const aiMockDelay = Duration(seconds: 3);
+/// AI 변환(mock)의 가짜 로딩 시간. 가이드: 미리 준비한 답을 5초 로딩 뒤 보여 줘도 된다.
+const aiMockDelay = Duration(seconds: 2);
+
+/// 실제 AI를 쓸 때만: 내 AI 프록시 서버 주소 (비어 있으면 mock)
+/// API 키는 앱 · 저장소에 넣지 않는다. 키는 프록시 서버의 환경변수에만 둔다.
+/// 예) flutter run -d chrome --dart-define=AI_ENDPOINT=https://<내 프록시>/api/translate
+const aiEndpoint = String.fromEnvironment('AI_ENDPOINT');

@@ -1,11 +1,11 @@
 {
-    "name": "같이가자 Gachigaja",
-    "short_name": "같이가자",
+    "name": "CodeSwitch",
+    "short_name": "CodeSwitch",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "GAI3008 기말 시작 템플릿 (3페이지 데모)",
+    "background_color": "#00796B",
+    "theme_color": "#00796B",
+    "description": "장면 × 관계를 기억하는 AI 말투 번역기",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

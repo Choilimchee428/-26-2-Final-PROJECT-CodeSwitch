@@ -2,9 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../main.dart';
-import '../screens/place_form_screen.dart';
-import '../viewmodels/place_view_model.dart';
+import '../screens/combo_form_screen.dart';
+import '../screens/compare_screen.dart';
+import '../screens/history_screen.dart';
+import '../viewmodels/combo_view_model.dart';
 import '../viewmodels/settings_view_model.dart';
 import 'motion.dart';
 
@@ -13,9 +14,15 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<PlaceViewModel>();
+    final vm = context.watch<ComboViewModel>();
     final settings = context.watch<SettingsViewModel>();
     final nav = Navigator.of(context);
+
+    // 서랍을 닫고 새 화면을 연다 (motionRoute: 움직임 줄이기를 존중하는 전환)
+    void open(Widget page) {
+      nav.pop();
+      nav.push(motionRoute(context, page));
+    }
 
     return Drawer(
       child: ListView(
@@ -23,43 +30,34 @@ class AppDrawer extends StatelessWidget {
           const DrawerHeader(
             child: Align(
               alignment: Alignment.bottomLeft,
-              child: Text('화면 지도 · 데모 스위치', style: TextStyle(fontSize: 20)),
+              child: Text('CodeSwitch · 화면 지도', style: TextStyle(fontSize: 20)),
             ),
           ),
           ListTile(
-            leading: const Icon(Icons.list),
-            title: const Text('1 목록'),
+            leading: const Icon(Icons.style),
+            title: const Text('1 조합 카드 목록'),
             onTap: () => nav.pop(),
           ),
           const ListTile(
-            leading: Icon(Icons.info_outline),
-            title: Text('2 상세'),
-            subtitle: Text('목록에서 항목을 누르면 열립니다'),
+            leading: Icon(Icons.auto_awesome),
+            title: Text('2 변환'),
+            subtitle: Text('목록에서 카드를 누르면 열립니다'),
             enabled: false,
           ),
           ListTile(
             leading: const Icon(Icons.edit_note),
-            title: const Text('3 추가 폼'),
-            onTap: () {
-              nav.pop();
-              nav.push(motionRoute(context, const PlaceFormScreen()));
-            },
+            title: const Text('3 조합 카드 추가'),
+            onTap: () => open(const ComboFormScreen()),
           ),
           ListTile(
-            leading: const Icon(Icons.construction),
-            title: const Text('4 TODO 화면'),
-            onTap: () {
-              nav.pop(); // 서랍을 닫고
-              nav.pushNamed(AppRoutes.screen4); // 이름 붙은 라우트로 이동
-            },
+            leading: const Icon(Icons.compare_arrows),
+            title: const Text('4 한 문장 비교'),
+            onTap: () => open(const CompareScreen()),
           ),
           ListTile(
-            leading: const Icon(Icons.construction),
-            title: const Text('5 TODO 화면'),
-            onTap: () {
-              nav.pop(); // 서랍을 닫고
-              nav.pushNamed(AppRoutes.screen5); // 이름 붙은 라우트로 이동
-            },
+            leading: const Icon(Icons.history),
+            title: const Text('5 기록'),
+            onTap: () => open(const HistoryScreen()),
           ),
           const Divider(),
           const Padding(
@@ -82,7 +80,7 @@ class AppDrawer extends StatelessWidget {
           ),
           SwitchListTile(
             title: const Text('다크패턴 예시 보기'),
-            subtitle: const Text('추가 폼에 나쁜 예 · 정직한 예를 나란히 표시'),
+            subtitle: const Text('카드 추가 폼에 나쁜 예 · 정직한 예를 나란히 표시'),
             value: settings.showDarkPattern,
             onChanged: settings.setShowDarkPattern,
           ),

@@ -24,10 +24,16 @@ class LoadingView extends StatelessWidget {
 
 /// 오류 상태: 무엇이 잘못됐는지 + 다시 시도 (닐슨 #9)
 class ErrorView extends StatelessWidget {
-  const ErrorView({super.key, this.message = '', required this.onRetry});
+  const ErrorView({
+    super.key,
+    this.message = '',
+    required this.onRetry,
+    this.showServerHint = true,
+  });
 
   final String message;
   final VoidCallback onRetry;
+  final bool showServerHint; // json-server 안내 (AI 변환 오류에서는 끈다)
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +54,14 @@ class ErrorView extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
-            const SizedBox(height: 8),
-            Text(
-              'json-server가 켜져 있는지 확인하세요: cd server && npm run mock',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            if (showServerHint) ...[
+              const SizedBox(height: 8),
+              Text(
+                'json-server가 켜져 있는지 확인하세요: cd server && npm run mock',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onRetry,
@@ -69,9 +77,14 @@ class ErrorView extends StatelessWidget {
 
 /// 빈 상태: 비었다는 사실 + 다음 행동 안내
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, this.message = '아직 저장한 장소가 없습니다.'});
+  const EmptyView({
+    super.key,
+    this.message = '아직 만든 조합 카드가 없습니다.',
+    this.hint = '오른쪽 아래 + 버튼으로 첫 카드를 만들어 보세요.',
+  });
 
   final String message;
+  final String hint; // 다음에 무엇을 하면 되는지
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +98,7 @@ class EmptyView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 4),
-            const Text('오른쪽 아래 + 버튼으로 첫 장소를 추가해 보세요.'),
+            Text(hint, textAlign: TextAlign.center),
           ],
         ),
       ),
