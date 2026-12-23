@@ -39,6 +39,40 @@ class PresetNotFound implements Exception {
       'mock에는 준비된 예문만 있어요. 아래 예문 칩을 눌러 보세요. (실제 AI를 연결하면 어떤 문장이든 바꿉니다)';
 }
 
+/// 입력 언어로 쓴 설명 한 줄 (리뷰 반영). 한국어 입력이면 쓰지 않는다.
+String noteInInputLang(String inputLang, Combo combo) {
+  final f = combo.formality < 0 ? 0 : (combo.formality > 4 ? 4 : combo.formality);
+  if (inputLang == 'zh') {
+    final why = f <= 1
+        ? '关系亲近，用平语、短句更自然。'
+        : f == 2
+        ? '客气但不生硬，适合一般场合。'
+        : '用完整的称呼、问候和收尾，显得有礼貌。';
+    return '中文说明：这是对${_relationZh[combo.relation] ?? '对方'}说的「${_formalityZh[f]}」'
+        '${_langZh[combo.lang] ?? ''}。$why';
+  }
+  final why = f <= 1
+      ? 'Short, friendly wording fits a close relationship.'
+      : f == 2
+      ? 'Polite but relaxed, fine for most situations.'
+      : 'A full greeting, explanation and closing keep it respectful.';
+  return 'In English: a ${_formalityEn[f]} ${_langEn[combo.lang] ?? ''} message '
+      'for ${_relationEn[combo.relation] ?? 'the other person'}. $why';
+}
+
+const _relationZh = {
+  '친구': '朋友', '후배': '后辈', '동기': '同届同学', '선배': '前辈',
+  '교수님': '教授', '클라이언트': '客户', '기타': '对方',
+};
+const _relationEn = {
+  '친구': 'a friend', '후배': 'a junior', '동기': 'a classmate', '선배': 'a senior',
+  '교수님': 'a professor', '클라이언트': 'a client', '기타': 'the other person',
+};
+const _formalityZh = ['非常随意', '随意', '普通', '礼貌', '非常正式'];
+const _formalityEn = ['very casual', 'casual', 'neutral', 'polite', 'very formal'];
+const _langZh = {'ko': '韩语', 'en': '英语', 'zh': '中文'};
+const _langEn = {'ko': 'Korean', 'en': 'English', 'zh': 'Chinese'};
+
 // ─────────────────────────── mock ───────────────────────────
 
 class MockTranslationService implements TranslationService {
@@ -74,9 +108,14 @@ class MockTranslationService implements TranslationService {
       if (terms.isNotEmpty) '이 장면의 용어(${terms.join(', ')})는 바꾸지 않고 그대로 둡니다.',
     ].join(' ');
 
+    // 리뷰 반영 (12/23, 사용자 B): 입력한 사람이 한국어 설명을 못 읽을 수 있어서
+    // 입력 언어(중국어 · 영어)로 설명 한 줄을 더 붙인다
+    final inputLang = detectLang(input);
+    final helper = inputLang == 'ko' ? null : noteInInputLang(inputLang, combo);
+
     return TranslationResult(
       text: line.text,
-      note: note,
+      note: helper == null ? note : '$note\n$helper',
       alternatives: line.alternatives,
       isRewrite: isRewrite,
       isPreset: true,

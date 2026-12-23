@@ -43,6 +43,13 @@ void main() {
     );
   });
 
+  test('중국어로 입력하면 설명도 중국어로 한 줄 더 보여 준다 (사용자 B 리뷰 반영)', () async {
+    final zh = await instantAi.translate(meetingZh, fourCombos[1]);
+    expect(zh.note, contains('中文说明'));
+    final ko = await instantAi.translate('내일 회의 못 갈 것 같아요, 죄송해요', sampleCombos[0]);
+    expect(ko.note, isNot(contains('中文说明')));
+  });
+
   test('한 단어만 겹치는 다른 문장에는 엉뚱한 답 대신 예문을 안내한다 (실기기에서 찾음)', () async {
     expect(
       instantAi.translate('请你发一下通知谢谢', sampleCombos[0]),
